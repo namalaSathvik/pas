@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #fef6e4;
+            color: #001858;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #f582ae;
+            margin-bottom: 15px;
+            font-weight: 900;
+            text-shadow: 4px 4px 0px #001858;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            color: #8bd3dd;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .category-btn {
+            padding: 12px 28px;
+            background: #fef6e4;
+            border: 4px solid #001858;
+            border-radius: 0;
+            color: #001858;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            box-shadow: 5px 5px 0px #001858;
+        }
+
+        .category-btn:hover {
+            background: #f3d2c1;
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0px #001858;
+        }
+
+        .category-btn.active {
+            background: #f582ae;
+            color: #fef6e4;
+            transform: translate(5px, 5px);
+            box-shadow: 0px 0px 0px #001858;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .article-card {
+            background: #fef6e4;
+            border: 5px solid #001858;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 8px 8px 0px #001858;
+        }
+
+        .article-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px #001858;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #8bd3dd 0%, #f582ae 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #001858;
+            font-size: 4em;
+            border-bottom: 5px solid #001858;
+            position: relative;
+        }
+
+        .article-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 24, 88, 0.03) 2px,
+                rgba(0, 24, 88, 0.03) 4px
+            );
+        }
+
+        .article-content {
+            padding: 25px;
+            background: #fef6e4;
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #f3d2c1;
+            border: 3px solid #001858;
+            font-size: 0.7em;
+            color: #001858;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            box-shadow: 3px 3px 0px #001858;
+        }
+
+        .article-title {
+            font-size: 1.5em;
+            color: #001858;
+            margin-bottom: 15px;
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+
+        .article-excerpt {
+            color: #001858;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-family: 'Georgia', serif;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            color: #001858;
+            font-weight: bold;
+            padding-top: 15px;
+            border-top: 3px dashed #001858;
+        }
+
+        .read-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .load-more-btn {
+            padding: 16px 50px;
+            background: #fef6e4;
+            border: 5px solid #001858;
+            color: #001858;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 7px 7px 0px #001858;
+        }
+
+        .load-more-btn:hover {
+            background: #8bd3dd;
+            transform: translate(3px, 3px);
+            box-shadow: 4px 4px 0px #001858;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EXPLORE</h1>
+            <p class="subtitle">Stories Worth Reading</p>
+        </header>
+
+        <div class="categories">
+            <button class="category-btn active">All</button>
+            <button class="category-btn">Tech</button>
+            <button class="category-btn">Design</button>
+            <button class="category-btn">Life</button>
+            <button class="category-btn">Travel</button>
+            <button class="category-btn">Food</button>
+            <button class="category-btn">Writing</button>
+        </div>
+
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-image">📚</div>
+                <div class="article-content">
+                    <span class="article-category">Technology</span>
+                    <h3 class="article-title">The Art of Mindful Coding</h3>
+                    <p class="article-excerpt">How slowing down can help you write better code and enjoy the process more deeply.</p>
+                    <div class="article-meta">
+                        <span>JAN 15, 2025</span>
+                        <span class="read-time">☕ 5 MIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #f582ae 0%, #ffd803 100%);">🎨</div>
+                <div class="article-content">
+                    <span class="article-category">Design</span>
+                    <h3 class="article-title">Less is Always More</h3>
+                    <p class="article-excerpt">Exploring minimalism in modern web design and why simplicity creates impact.</p>
+                    <div class="article-meta">
+                        <span>JAN 12, 2025</span>
+                        <span class="read-time">☕ 4 MIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #8bd3dd 0%, #f3d2c1 100%);">🌊</div>
+                <div class="article-content">
+                    <span class="article-category">Life</span>
+                    <h3 class="article-title">Finding Flow in Daily Routines</h3>
+                    <p class="article-excerpt">Small habits that transform ordinary moments into extraordinary experiences.</p>
+                    <div class="article-meta">
+                        <span>JAN 10, 2025</span>
+                        <span class="read-time">☕ 6 MIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #ffd803 0%, #8bd3dd 100%);">✈️</div>
+                <div class="article-content">
+                    <span class="article-category">Travel</span>
+                    <h3 class="article-title">Slow Travel Philosophy</h3>
+                    <p class="article-excerpt">Why spending more time in fewer places leads to richer travel experiences.</p>
+                    <div class="article-meta">
+                        <span>JAN 8, 2025</span>
+                        <span class="read-time">☕ 7 MIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #f3d2c1 0%, #f582ae 100%);">🍜</div>
+                <div class="article-content">
+                    <span class="article-category">Food</span>
+                    <h3 class="article-title">The Ritual of Morning Coffee</h3>
+                    <p class="article-excerpt">How a simple daily practice can anchor your day with intention and presence.</p>
+                    <div class="article-meta">
+                        <span>JAN 5, 2025</span>
+                        <span class="read-time">☕ 5 MIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #ffd803 0%, #f582ae 100%);">✍️</div>
+                <div class="article-content">
+                    <span class="article-category">Writing</span>
+                    <h3 class="article-title">Writing as Thinking</h3>
+                    <p class="article-excerpt">The transformative power of putting pen to paper to clarify your thoughts.</p>
+                    <div class="article-meta">
+                        <span>JAN 3, 2025</span>
+                        <span class="read-time">☕ 8 MIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-more">
+            <button class="load-more-btn">Load More</button>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+<script>
+    let allArticles = [];
+    
+    async function initializeExplore() {
+        allArticles = await loadAllArticles();
+        displayFilteredArticles('All');
+    }
+    
+    function displayFilteredArticles(category) {
+        let filtered = allArticles;
+        
+        if (category !== 'All') {
+            filtered = allArticles.filter(article => 
+                article.tags.some(tag => tag.toLowerCase().includes(category.toLowerCase()))
+            );
+        }
+        
+        const grid = document.querySelector('.articles-grid');
+        grid.innerHTML = '';
+        
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="text-align: center; color: #001858; grid-column: 1/-1; padding: 3rem;">No articles yet in this category.</p>`;
+            return;
+        }
+        
+        filtered.forEach((article, index) => {
+            const gradients = [
+                'linear-gradient(135deg, #8bd3dd 0%, #f582ae 100%)',
+                'linear-gradient(135deg, #f582ae 0%, #ffd803 100%)',
+                'linear-gradient(135deg, #8bd3dd 0%, #f3d2c1 100%)',
+                'linear-gradient(135deg, #ffd803 0%, #8bd3dd 100%)',
+                'linear-gradient(135deg, #f3d2c1 0%, #f582ae 100%)',
+                'linear-gradient(135deg, #ffd803 0%, #f582ae 100%)'
+            ];
+            
+            const icons = ['📚', '🎨', '🌊', '✈️', '🍜', '✍️'];
+            const gradient = gradients[index % gradients.length];
+            const icon = icons[index % icons.length];
+            const category = article.tags[0] || 'General';
+            const wordCount = article.content.split(/\s+/).length;
+            const readTime = Math.ceil(wordCount / 200);
+            
+            grid.innerHTML += `
+                <div class="article-card">
+                    <div class="article-image" style="background: ${gradient};">${icon}</div>
+                    <div class="article-content">
+                        <span class="article-category">${category}</span>
+                        <h3 class="article-title">${article.title}</h3>
+                        <p class="article-excerpt">${article.content.substring(0, 120)}...</p>
+                        <div class="article-meta">
+                            <span>${new Date(article.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase()}</span>
+                            <span class="read-time">☕ ${readTime} MIN</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            displayFilteredArticles(btn.textContent);
+        });
+    });
+
+    initializeExplore();
+</script>
+</body>
+</html>

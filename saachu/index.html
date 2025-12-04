@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest - Discover Stories Worth Reading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: rgb(0,0,128);
+            font-weight: 900;
+            background-color:rgb(255, 253, 208);
+            background-blend-mode:multiply;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid rgb(255,255,255);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            background-color: rgb(255,255,255);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: orangered;
+            font-variant: small-caps;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: lightslategray;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color:rgb(255,165,0);
+        }
+
+        .btn-primary {
+            background-color: blanchedalmond;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e55a28;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e6e6e6;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #ff6b35;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 2px solid #e6e6e6;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 1rem 0;
+            cursor: pointer;
+            color: #666;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color:palevioletred;
+            border-bottom-color:turquoise;
+        }
+
+        /* Article Grid */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .article-card {
+            background: #ffffff;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .article-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+        .article-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .article-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: #f5f5f5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Featured Section */
+        .featured-section {
+            background-color: #fff8f5;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .featured-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .tabs {
+                gap: 1rem;
+                overflow-x: auto;
+            }
+        }
+    </style>
+    
+        <script src="api.js"></script>
+        <script>
+        // Update navigation
+        function updateNavigation() {
+            const navLinks = document.querySelector('.nav-links');
+            if (!navLinks) return;
+            const user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+
+            if (user) {
+                navLinks.innerHTML = `
+                    <a href="retro.html">Explore</a>
+                    <a href="writemodule.html">Write</a>
+                    <span style="color: #666; font-weight: bold;">Hello, ${user.username}!</span>
+                    <button onclick="logout()" style="background: #ff4444; color: white; padding: 0.6rem 1.5rem; border: none; border-radius: 25px; cursor: pointer;">Logout</button>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <a href="retro.html">Explore</a>
+                    <a href="writemodule.html">Write</a>
+                    <a href="login.html">Sign In</a>
+                    <a href="login.html" class="btn-primary">Get Started</a>
+                `;
+            }
+        }
+
+        // Load articles
+        async function displayArticles() {
+            const articles = (typeof loadAllArticles === 'function') ? await loadAllArticles() : [];
+            const grid = document.querySelector('.articles-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            if (!articles || articles.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1/-1; padding: 3rem;">No articles yet. <a href="writemodule.html">Be the first to write!</a></p>';
+                return;
+            }
+
+            articles.forEach((article, index) => {
+                const colors = [
+                    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                    'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+                    'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
+                ];
+
+                const icons = ['📚', '🎨', '🌍', '💡', '🚀', '✍️'];
+                const gradient = colors[index % colors.length];
+                const icon = icons[index % icons.length];
+                const initials = (article.authorName || '').split(' ').map(n => n[0] || '').join('').toUpperCase();
+
+                grid.innerHTML += `
+                    <article class="article-card">
+                        <div class="article-image" style="background: ${gradient};">${icon}</div>
+                        <div class="article-content">
+                            <div class="author-info">
+                                <div class="author-avatar">${initials}</div>
+                                <div class="author-details">
+                                    <span class="author-name">${article.authorName || ''}</span>
+                                    <span class="article-meta">${article.createdAt ? new Date(article.createdAt).toLocaleDateString() : ''}</span>
+                                </div>
+                            </div>
+                            <h2 class="article-title">${article.title || ''}</h2>
+                            <p class="article-excerpt">${(article.content || '').substring(0, 150)}...</p>
+                            <div class="article-tags">
+                                ${(article.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        updateNavigation();
+        displayArticles();
+        </script>
+    
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Nest.</div>
+            <div class="nav-links">
+                <a href="retro.html">Explore</a>
+                <a href="writemodule.html">Write</a>
+                <a href="#signin">Sign In</a>
+                <a href="#getstarted" class="btn-primary">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Discover stories, thinking, and expertise</h1>
+        <p>Read and share ideas from independent writers and creators</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for topics, authors, or publications...">
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="tabs">
+            <div class="tab active">For You</div>
+            <div class="tab">Following</div>
+            <div class="tab">Trending</div>
+            <div class="tab">Latest</div>
+        </div>
+
+        <div class="articles-grid">
+            <!-- Article 1 -->
+            <article class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📚</div>
+                <div class="article-content">
+                    <div class="author-info">
+                        <div class="author-avatar">SA</div>
+                        <div class="author-details">
+                            <span class="author-name">Sarah Anderson</span>
+                            <span class="article-meta">5 min read · 2 days ago</span>
+                        </div>
+                    </div>
+                    <h2 class="article-title">The Future of Remote Work: Adapting to Change</h2>
+                    <p class="article-excerpt">Exploring how companies are reshaping their strategies and what it means for workers everywhere in this new era of flexibility.</p>
+                    <div class="article-tags">
+                        <span class="tag">Technology</span>
+                        <span class="tag">Business</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🎨</div>
+                <div class="article-content">
+                    <div class="author-info">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-details">
+                            <span class="author-name">Marcus Chen</span>
+                            <span class="article-meta">8 min read · 1 day ago</span>
+                        </div>
+                    </div>
+                    <h2 class="article-title">Design Thinking in the Age of AI</h2>
+                    <p class="article-excerpt">How artificial intelligence is transforming the creative process and what designers need to know to stay relevant.</p>
+                    <div class="article-tags">
+                        <span class="tag">Design</span>
+                        <span class="tag">AI</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🌍</div>
+                <div class="article-content">
+                    <div class="author-info">
+                        <div class="author-avatar">EJ</div>
+                        <div class="author-details">
+                            <span class="author-name">Emma Johnson</span>
+                            <span class="article-meta">6 min read · 3 days ago</span>
+                        </div>
+                    </div>
+                    <h2 class="article-title">Sustainable Living: Small Changes, Big Impact</h2>
+                    <p class="article-excerpt">Practical tips for reducing your carbon footprint without completely overhauling your lifestyle.</p>
+                    <div class="article-tags">
+                        <span class="tag">Environment</span>
+                        <span class="tag">Lifestyle</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">💡</div>
+                <div class="article-content">
+                    <div class="author-info">
+                        <div class="author-avatar">DP</div>
+                        <div class="author-details">
+                            <span class="author-name">David Park</span>
+                            <span class="article-meta">4 min read · 4 days ago</span>
+                        </div>
+                    </div>
+                    <h2 class="article-title">Building Better Habits: A Scientific Approach</h2>
+                    <p class="article-excerpt">Understanding the neuroscience behind habit formation and practical strategies for lasting change.</p>
+                    <div class="article-tags">
+                        <span class="tag">Psychology</span>
+                        <span class="tag">Self-improvement</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">🚀</div>
+                <div class="article-content">
+                    <div class="author-info">
+                        <div class="author-avatar">LR</div>
+                        <div class="author-details">
+                            <span class="author-name">Lisa Rodriguez</span>
+                            <span class="article-meta">7 min read · 5 days ago</span>
+                        </div>
+                    </div>
+                    <h2 class="article-title">The Startup Journey: Lessons from Year One</h2>
+                    <p class="article-excerpt">Reflections on building a company from scratch, the mistakes made, and the unexpected wins along the way.</p>
+                    <div class="article-tags">
+                        <span class="tag">Entrepreneurship</span>
+                        <span class="tag">Startups</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="article-card">
+                <div class="article-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">✍️</div>
+                <div class="article-content">
+                    <div class="author-info">
+                        <div class="author-avatar">JW</div>
+                        <div class="author-details">
+                            <span class="author-name">James Williams</span>
+                            <span class="article-meta">10 min read · 1 week ago</span>
+                        </div>
+                    </div>
+                    <h2 class="article-title">The Art of Storytelling in the Digital Age</h2>
+                    <p class="article-excerpt">How writers can captivate audiences in a world of endless content and shrinking attention spans.</p>
+                    <div class="article-tags">
+                        <span class="tag">Writing</span>
+                        <span class="tag">Content</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Featured Section -->
+    <section class="featured-section">
+        <div class="featured-content">
+            <h2 class="featured-title">Featured Writers</h2>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">📖</div>
+                    <div class="article-content">
+                        <div class="author-info">
+                            <div class="author-avatar">TK</div>
+                            <div class="author-details">
+                                <span class="author-name">Tom Keller</span>
+                                <span class="article-meta">12 min read · Featured</span>
+                            </div>
+                        </div>
+                        <h2 class="article-title">Mindfulness in Modern Life</h2>
+                        <p class="article-excerpt">Finding peace and presence in a world that never stops moving. A deep dive into practical meditation techniques.</p>
+                        <div class="article-tags">
+                            <span class="tag">Wellness</span>
+                            <span class="tag">Mindfulness</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Nest</h3>
+                <p>A place for writers and readers to connect through meaningful stories.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <a href="#">Top Writers</a>
+                <a href="#">Popular Topics</a>
+                <a href="#">Latest Stories</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="#">Start Writing</a>
+                <a href="#">Help Center</a>
+                <a href="#">Guidelines</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Nest. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
